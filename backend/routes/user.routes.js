@@ -1,29 +1,41 @@
-import {Router} from "express";
-import { acceptConnectionRequest, downloadProfile, forgotPassword, getAllUserProfile, getMyConnectionRequests, getPublicProfile, getUserAndprofile, login,register,searchUsers,sendConnectionRequest,updateProfileData,updateUserProfile,uploadProfilePicture, whatAreMyConnections} from "../controllers/user.controller.js";
-
+import { Router } from "express";
 import multer from "multer";
 import crypto from "crypto";
 import path from "path";
+import {
+    acceptConnectionRequest,
+    downloadProfile,
+    forgotPassword,
+    getAllUserProfile,
+    getMyConnectionRequests,
+    getPublicProfile,
+    getUserAndprofile,
+    login,
+    register,
+    searchUsers,
+    sendConnectionRequest,
+    updateProfileData,
+    updateUserProfile,
+    uploadProfilePicture,
+    whatAreMyConnections,
+} from "../controllers/user.controller.js";
 
+const router = Router();
 
-const router=Router();
-
-const storage=multer.diskStorage({
-    destination:(req,file,cb)=>{
-        cb(null,'uploads/')
+const storage = multer.diskStorage({
+    destination: (req, file, cb) => {
+        cb(null, "uploads/");
     },
-    filename:(req,file,cb)=>{
+    filename: (req, file, cb) => {
         const uniqueName = `${crypto.randomBytes(16).toString("hex")}${path.extname(file.originalname)}`;
-        cb(null, uniqueName)
-    }
+        cb(null, uniqueName);
+    },
 });
 
-const upload=multer({storage: storage});
-    
+const profilePictureUpload = multer({ storage });
 
 router.route("/update_profile_picture")
-    .post(upload.single('profile_picture'),uploadProfilePicture)
-
+    .post(profilePictureUpload.single("profile_picture"), uploadProfilePicture);
 
 router.route('/register').post(register);
 router.route('/login').post(login);
